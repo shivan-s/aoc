@@ -1,7 +1,8 @@
 const std = @import("std");
-const data = @embedFile("./data.txt");
-const sample = @embedFile("./sample.txt");
-const allocator = std.testing.allocator;
+
+const data_file = @embedFile("./data.txt");
+const sample_file = @embedFile("./sample.txt");
+
 const HashMap = std.AutoHashMap;
 const ArrayList = std.ArrayList;
 
@@ -10,16 +11,18 @@ const Id = struct {
     count: u32,
 };
 
-fn sort_by(lhs: Id, rhs: Id) bool {
+fn sort_by(_: void, lhs: Id, rhs: Id) bool {
     return lhs.count > rhs.count;
 }
 
-pub fn solve() !u32 {
-    var it = std.mem.tokenizeScalar(u8, sample, '\n');
-    var map: HashMap(u32, u32) = .init(allocator);
+pub fn solve(data: []const u8) !u64 {
+    var sa = std.heap.SafeAllocator.init(std.heap.page_allocator, .{});
+    defer _ = sa.deinit();
+    const allocator = sa.allocator();
+    var it = std.mem.tokenizeScalar(u8, data, '\n');
+    var map = HashMap(u32, u32).init(allocator);
     defer map.deinit();
     while (it.next()) |token| {
-        std.debug.print("{s}\n", .{token});
         const n = try std.fmt.parseInt(u32, token, 10);
         const val = map.get(n);
         if (val != null) {
@@ -29,24 +32,28 @@ pub fn solve() !u32 {
         }
     }
     var iterator = map.iterator();
-    var list: ArrayList(Id) = .empty;
-    defer list.deinit(allocator);
+    var ids: ArrayList(Id) = .empty;
+    defer ids.deinit(allocator);
     while (iterator.next()) |entry| {
-        std.debug.print("{}, {}\n", .{ entry.key_ptr.*, entry.value_ptr.* });
-        try list.append(allocator, .{ .key = entry.key_ptr.*, .count = entry.value_ptr.* });
+        try ids.append(allocator, .{ .key = entry.key_ptr.*, .count = entry.value_ptr.* });
     }
 
-    std.mem.sort(Id, try list.toOwnedSlice(allocator), {}, sort_by);
+    std.mem.sort(Id, ids.items, {}, sort_by);
 
-    const ans: u32 = 186276;
+    var ans: u64 = 1;
+    for (ids.items[0..3]) |entry| {
+        ans *= entry.key;
+    }
     return ans;
 }
 
-pub fn main() !u32 {
-    return solve(data);
+pub fn main() !void {
+    const print = std.debug.print;
+    const ans = solve(data_file);
+    print("{d}\n", .{ans});
 }
 
 test "working" {
     const ans = 186276;
-    try std.testing.expect(try solve() == ans);
+    try std.testing.expect(try solve(sample_file) == ans);
 }
