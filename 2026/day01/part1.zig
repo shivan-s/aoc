@@ -15,7 +15,7 @@ fn sort_by(_: void, lhs: Id, rhs: Id) bool {
     return lhs.count > rhs.count;
 }
 
-pub fn solve(data: []const u8) !u64 {
+pub fn solve(data: []const u8) !u32 {
     var sa = std.heap.SafeAllocator.init(std.heap.page_allocator, .{});
     defer _ = sa.deinit();
     const allocator = sa.allocator();
