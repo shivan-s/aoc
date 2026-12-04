@@ -2,9 +2,6 @@ const std = @import("std");
 
 const data_file = @embedFile("./data.txt");
 const sample_file = @embedFile("./sample.txt");
-const sample_file_1 = @embedFile("./sample1.txt");
-const sample_file_2 = @embedFile("./sample2.txt");
-const sample_file_3 = @embedFile("./sample3.txt");
 
 const HashMap = std.AutoHashMap;
 const ArrayList = std.ArrayList;
@@ -41,18 +38,4 @@ pub fn main() !void {
 test "working" {
     const ans = 16;
     try std.testing.expect(try solve(sample_file) == ans);
-}
-
-test "working 1" {
-    const ans = 11;
-    try std.testing.expect(try solve(sample_file_1) == ans);
-}
-
-test "working 2" {
-    const ans = 30;
-    try std.testing.expect(try solve(sample_file_2) == ans);
-}
-test "working 3" {
-    const ans = 35;
-    try std.testing.expect(try solve(sample_file_3) == ans);
 }

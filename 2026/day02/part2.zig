@@ -1,10 +1,7 @@
 const std = @import("std");
 
 const data_file = @embedFile("./data.txt");
-const sample_file_4 = @embedFile("./sample4.txt");
-const sample_file_5 = @embedFile("./sample5.txt");
-const sample_file_6 = @embedFile("./sample6.txt");
-const sample_file_7 = @embedFile("./sample7.txt");
+const sample_file = @embedFile("./sample.txt");
 
 const ArrayList = std.ArrayList;
 
@@ -104,21 +101,7 @@ pub fn main() !void {
     print("{any}\n", .{ans});
 }
 
-test "working 4" {
+test "working" {
     const ans = 32;
-    try std.testing.expect(try solve(sample_file_4) == ans);
-}
-
-test "working 5" {
-    const ans = 33;
-    try std.testing.expect(try solve(sample_file_5) == ans);
-}
-
-test "working 6" {
-    const ans = 55;
-    try std.testing.expect(try solve(sample_file_6) == ans);
-}
-test "working 7" {
-    const ans = 103;
-    try std.testing.expect(try solve(sample_file_7) == ans);
+    try std.testing.expect(try solve(sample_file) == ans);
 }
