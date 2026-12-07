@@ -6,11 +6,11 @@ I am doing this in [zig](https://ziglang.org/).
 
 - Day 1 ⭐⭐
 - Day 2 ⭐⭐
-- Day 3 
+- Day 3 ⭐
 - Day 4 
-- Day 5 
+- Day 5 ⭐
 - Day 6 
-- Day 7
+- Day 7 ⭐
 - Day 8
 - Day 9 
 - Day 10
@@ -22,6 +22,7 @@ I am doing this in [zig](https://ziglang.org/).
 ### About
 
 - Created by Andrew Kelly in ~2016
+- Systems programming language
 
 ### Tooling
 
