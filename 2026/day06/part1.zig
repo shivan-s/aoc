@@ -25,6 +25,11 @@ pub fn solve(data: []const u8) !u32 {
     return sum;
 }
 
+pub fn main() !void {
+    const ans = solve(data_file);
+    print("{any}\n", .{ans});
+}
+
 test "aoc" {
     const ans = 6;
     try std.testing.expect(try solve(sample_file_1) == ans);
