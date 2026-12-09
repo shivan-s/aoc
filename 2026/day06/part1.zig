@@ -16,15 +16,14 @@ pub fn solve(data: []const u8) !u32 {
     var lines = std.mem.tokenizeScalar(u8, data, '\n');
 
     // Build map of grid
-    var map = HashMap(*HashMap(bool)).init(allocator);
+    var map = HashMap(HashMap(bool)).init(allocator);
     defer map.deinit();
     while (lines.next()) |line| {
         var connects = std.mem.tokenizeScalar(u8, line, '-');
         const first = connects.next().?;
         var seconds_it = std.mem.tokenizeScalar(u8, connects.next().?, ',');
         if (map.get(first) == null) {
-            const child_map = try allocator.create(HashMap(bool));
-            child_map.* = HashMap(bool).init(allocator);
+            var child_map: HashMap(bool) = .init(allocator);
             defer child_map.deinit();
             try map.put(first, child_map);
         }
@@ -33,8 +32,7 @@ pub fn solve(data: []const u8) !u32 {
                 try map.get(first).?.put(v, true);
             }
             if (map.get(v) == null) {
-                const child_map_2 = try allocator.create(HashMap(bool));
-                child_map_2.* = HashMap(bool).init(allocator);
+                var child_map_2: HashMap(bool) = .init(allocator);
                 defer child_map_2.deinit();
                 try child_map_2.put(first, true);
                 try map.put(v, child_map_2);
