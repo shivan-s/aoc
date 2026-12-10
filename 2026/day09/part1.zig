@@ -1,4 +1,3 @@
-// I get a leaked error message but I still get an answer.
 const std = @import("std");
 
 const data_file = @embedFile("./data.txt");
@@ -22,14 +21,12 @@ pub fn solve(data: []const u8, allocator: std.mem.Allocator) !u32 {
     }
     var y: usize = 0;
     while (true) {
-    var x: usize = 0;
-        for (field.items[y], 0..) {}
-        if (y == 0 and x == 0) field.items[x].items[y] = 'F';
-        if (y == field.items.len - 1 and x == 0) field.items[x].items[y] = 'L';
-        if (y == field.items.len - 1 and x == 0) field.items[x].items[y] = 'L';
-
-        if (y >= field.items.len) y = 0;
-        if (x >= field.items[0].items.len) x = 0;
+        for (field.items[y], 0..) |line, x| {
+            if (y == 0 and x == 0) field.items[x].items[y] = 'F';
+            if (y == field.items.len - 1 and x == 0) field.items[x].items[y] = 'L';
+            if (y == field.items.len - 1 and x == 0) field.items[x].items[y] = 'L';
+            if (y < field.items.len) y += 1 else y = 0;
+        }
     }
 
     const ans: u32 = @intCast(field.items.len);
