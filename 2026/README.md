@@ -14,7 +14,7 @@ I am doing this in [zig](https://ziglang.org/).
 - Day 8 ⭐ - (Memory leak?)
 - Day 9 
 - Day 10
-- Day 11
+- Day 11 ⭐
 - Day 12
 
 ## [zig](https://ziglang.org/)
